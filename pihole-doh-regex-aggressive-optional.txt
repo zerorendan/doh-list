@@ -1,0 +1,11 @@
+(^|\.)cloudflare-dns\.com$
+(^|\.)adguard-dns\.com$
+(^|\.)mullvad\.net$
+(^|\.)controld\.com$
+(^|\.)nextdns\.io$
+(^|\.)canadianshield\.cira\.ca$
+(^|\.)alidns\.com$
+(^|\.)joindns4\.eu$
+(^|\.)ahadns\.net$
+(^|\.)opendns\.com$
+(^|\.)umbrella\.com$

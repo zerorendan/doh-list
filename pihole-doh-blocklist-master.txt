@@ -1,0 +1,160 @@
+# Pi-hole DoH blocklist
+# Generated for Pi-hole.
+# Keep exact domains and regex rules separated when importing.
+#
+# Exact import:
+#   while IFS= read -r d; do [ -n "$d" ] && sudo pihole -b "$d"; done < pihole-doh-exact-domains.txt
+#
+# Regex import:
+#   while IFS= read -r r; do [ -n "$r" ] && sudo pihole --regex "$r"; done < pihole-doh-regex-safe.txt
+#
+# Then:
+#   sudo pihole -g
+#
+# Note: use-application-dns.net is Firefox's DoH canary domain.
+# It is most effective when Pi-hole is configured to return NXDOMAIN for blocked domains.
+#
+# ------------------------------------------------------------
+# EXACT DOMAINS
+# ------------------------------------------------------------
+cloudflare-dns.com
+one.one.one.one
+security.cloudflare-dns.com
+family.cloudflare-dns.com
+mozilla.cloudflare-dns.com
+dns.google
+dns.quad9.net
+dns10.quad9.net
+dns11.quad9.net
+dns12.quad9.net
+dns.adguard-dns.com
+unfiltered.adguard-dns.com
+family.adguard-dns.com
+dns.mullvad.net
+adblock.dns.mullvad.net
+base.dns.mullvad.net
+extended.dns.mullvad.net
+family.dns.mullvad.net
+all.dns.mullvad.net
+dns.controld.com
+freedns.controld.com
+p0.freedns.controld.com
+p1.freedns.controld.com
+p2.freedns.controld.com
+p3.freedns.controld.com
+family.freedns.controld.com
+uncensored.freedns.controld.com
+x-oisd.freedns.controld.com
+x-oisd-basic.freedns.controld.com
+x-stevenblack.freedns.controld.com
+x-1hosts-lite.freedns.controld.com
+x-1hosts-pro.freedns.controld.com
+x-1hosts-xtra.freedns.controld.com
+x-hagezi-light.freedns.controld.com
+x-hagezi-normal.freedns.controld.com
+x-hagezi-pro.freedns.controld.com
+x-hagezi-proplus.freedns.controld.com
+x-hagezi-ultimate.freedns.controld.com
+x-hagezi-tif.freedns.controld.com
+x-goodbyeads.freedns.controld.com
+x-adguard.freedns.controld.com
+x-hblock.freedns.controld.com
+doh.cleanbrowsing.org
+dns.nextdns.io
+firefox.dns.nextdns.io
+doh3.dns.nextdns.io
+private.canadianshield.cira.ca
+protected.canadianshield.cira.ca
+family.canadianshield.cira.ca
+doh.xfinity.com
+doh-discovery.xfinity.com
+dns.shaw.ca
+public.dns.iij.jp
+dns.alidns.com
+doh.360.cn
+doh.dns.sb
+doh.libredns.gr
+anycast.uncensoreddns.org
+unicast.uncensoreddns.org
+anycast.censurfridns.dk
+unicast.censurfridns.dk
+anycast.censurfridns.nu
+unicast.censurfridns.nu
+anycast.uncensoreddns.dk
+unicast.uncensoreddns.dk
+dns.njal.la
+max.rethinkdns.com
+protective.joindns4.eu
+child.joindns4.eu
+noads.joindns4.eu
+child-noads.joindns4.eu
+unfiltered.joindns4.eu
+doh.umbrella.com
+doh.opendns.com
+dns.umbrella.com
+dns.opendns.com
+familyshield.opendns.com
+sandbox.opendns.com
+doh.nl.ahadns.net
+doh.in.ahadns.net
+doh.la.ahadns.net
+doh.ny.ahadns.net
+doh.pl.ahadns.net
+doh.it.ahadns.net
+doh.es.ahadns.net
+doh.no.ahadns.net
+doh.chi.ahadns.net
+doh.au.ahadns.net
+dnsforge.de
+clean.dnsforge.de
+hard.dnsforge.de
+blank.dnsforge.de
+doh.applied-privacy.net
+use-application-dns.net
+
+# ------------------------------------------------------------
+# SAFE REGEX RULES
+# ------------------------------------------------------------
+(^|\.)cloudflare-gateway\.com$
+^dns(10|11|12)?\.quad9\.net$
+^(dns|unfiltered|family)\.adguard-dns\.com$
+^((adblock|base|extended|family|all)\.)?dns\.mullvad\.net$
+^dns\.controld\.com$
+(^|\.)freedns\.controld\.com$
+^doh\.cleanbrowsing\.org$
+(^|\.)dns\.nextdns\.io$
+^(private|protected|family)\.canadianshield\.cira\.ca$
+^(doh|doh-discovery)\.xfinity\.com$
+^dns\.shaw\.ca$
+^public\.dns\.iij\.jp$
+^dns\.alidns\.com$
+^doh\.360\.cn$
+^doh\.dns\.sb$
+^doh\.libredns\.gr$
+^(anycast|unicast)\.(uncensoreddns|censurfridns)\.(org|dk|nu)$
+^dns\.njal\.la$
+^max\.rethinkdns\.com$
+^(protective|child|noads|child-noads|unfiltered)\.joindns4\.eu$
+^(doh|dns)\.(umbrella|opendns)\.com$
+^(familyshield|sandbox)\.opendns\.com$
+^doh\.[a-z0-9-]+\.ahadns\.net$
+^((clean|hard|blank)\.)?dnsforge\.de$
+^doh\.applied-privacy\.net$
+^use-application-dns\.net$
+
+# ------------------------------------------------------------
+# AGGRESSIVE OPTIONAL REGEX RULES
+# These may block provider websites/control panels, not just DoH endpoints.
+# Use only if you are intentionally hardening against bypass and accept false positives.
+# ------------------------------------------------------------
+(^|\.)cloudflare-dns\.com$
+(^|\.)adguard-dns\.com$
+(^|\.)mullvad\.net$
+(^|\.)controld\.com$
+(^|\.)nextdns\.io$
+(^|\.)canadianshield\.cira\.ca$
+(^|\.)alidns\.com$
+(^|\.)joindns4\.eu$
+(^|\.)ahadns\.net$
+(^|\.)opendns\.com$
+(^|\.)umbrella\.com$
